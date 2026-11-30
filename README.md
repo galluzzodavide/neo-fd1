@@ -50,7 +50,7 @@ The Python package is called `tinygfm`.
 ## Pipeline
 
 <p align="center">
-  <img src="assets/pipeline.png" alt="NEO-FD1 pipeline: feature distillation, multi-task fine-tuning, INT8 quantisation, deployment on STM32" width="100%">
+  <img src="assets\size_budget.png" alt="NEO-FD1 pipeline: feature distillation, multi-task fine-tuning, INT8 quantisation, deployment on STM32" width="100%">
 </p>
 
 | Phase | What happens | Labels |
@@ -67,7 +67,7 @@ The Python package is called `tinygfm`.
 ## Experimental design
 
 <p align="center">
-  <img src="src/experiments.png" alt="Experimental design: student size, label fraction, task and spectral bands are varied; the distilled student is compared with a baseline of the same size" width="100%">
+  <img src="assets\banner.png" alt="Experimental design: student size, label fraction, task and spectral bands are varied; the distilled student is compared with a baseline of the same size" width="100%">
 </p>
 
 Every distilled student is compared with a **baseline of the same architecture**, trained only on labelled data. Both share the same size and the same INT8 budget, so any difference comes from the teacher's knowledge. Splits are made at group level, with leakage checks, so that test areas are never seen during distillation.
@@ -87,7 +87,7 @@ Three student sizes are studied. Sizes below are the **INT8 model file**: weight
 | **Nano** | 106,832 B · 104.3 KB | 103,952 B · 101.5 KB | ❌ |
 
 <p align="center">
-  <img src="assets/size_budget.png" alt="Bar chart of INT8 model size for Tiny, Micro and Nano with 13 and 3 bands against the 100 KB budget" width="85%">
+  <img src="src\experiments.png" alt="Bar chart of INT8 model size for Tiny, Micro and Nano with 13 and 3 bands against the 100 KB budget" width="85%">
 </p>
 
 > [!IMPORTANT]
@@ -180,7 +180,7 @@ Both pilots train without errors and early stopping triggers as expected. Accura
 
 ## Acknowledgements
 
-MSc thesis in Geoinformatics Engineering at **Politecnico di Milano**, supervised by Prof. Yordanov. NEO-FD1 builds on the open work of the Copernicus-FM and Prithvi-EO-2.0 teams and on the SSL4EO-S12, CloudSEN12, Sen1Floods11 and THRawS datasets.
+NEO-FD1 is being developed as part of an MSc thesis in Geoinformatics Engineering at Politecnico di Milano, under the supervision of Prof. Yordanov. The work builds on the open research of the Copernicus-FM and Prithvi-EO-2.0 teams, and on the SSL4EO-S12, CloudSEN12, Sen1Floods11 and THRawS datasets.
 
 ## Contact
 
