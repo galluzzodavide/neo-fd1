@@ -9,7 +9,7 @@
   <img src="https://img.shields.io/badge/Data-Sentinel--2-0b1f3a" alt="Sentinel-2">
   <img src="https://img.shields.io/badge/Model-%E2%89%A4%20100%20KB%20INT8-257de0" alt="≤ 100 KB INT8">
   <img src="https://img.shields.io/badge/Target-STM32%20Cortex--M4F-03234B?logo=stmicroelectronics&logoColor=white" alt="STM32 Cortex-M4F">
-  <img src="https://img.shields.io/badge/Status-MSc%20thesis%20in%20progress-f2a600" alt="Status">
+  <img src="https://img.shields.io/badge/Status-In%20progress-f2a600" alt="Status: in progress">
 </p>
 
 <p align="center">
@@ -19,10 +19,7 @@
   <a href="#student-models">Models</a> ·
   <a href="#data">Data</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#documents">Documents</a> ·
-  <a href="#pilot-runs">Pilot runs</a> ·
-  <a href="#roadmap">Roadmap</a> ·
-  <a href="#citation">Citation</a>
+  <a href="#pilot-runs">Pilot runs</a>
 </p>
 
 ---
@@ -41,7 +38,7 @@ From each 16 × 16 Sentinel-2 patch, NEO-FD1 detects three things that matter fo
 | 🌊 | **Water / flood** | flag floods within minutes of acquisition |
 | 🔥 | **Fire hotspots** | early warning for wildfires and eruptions |
 
-This repository contains the code of the MSc thesis *Tiny Multi-Task CNN for On-Board EO AI* (Politecnico di Milano). The Python package is called `tinygfm`.
+The Python package is called `tinygfm`.
 
 > [!NOTE]
 > **Research question.** At equal model size (≤ 100 KB INT8), under which conditions does a student distilled from a geospatial foundation model outperform the same student trained conventionally? The conditions we vary are student size, label fraction, task and spectral bands.
@@ -53,7 +50,7 @@ This repository contains the code of the MSc thesis *Tiny Multi-Task CNN for On-
 ## Pipeline
 
 <p align="center">
-  <img src="src/pipeline.svg" alt="NEO-FD1 pipeline: feature distillation, multi-task fine-tuning, INT8 quantisation, deployment on STM32" width="100%">
+  <img src="assets/pipeline.png" alt="NEO-FD1 pipeline: feature distillation, multi-task fine-tuning, INT8 quantisation, deployment on STM32" width="100%">
 </p>
 
 | Phase | What happens | Labels |
@@ -160,18 +157,9 @@ configs/
 tests/               # pytest suite (no network, no real data)
 results/             # experiment outputs (gitignored)
 scripts/             # helper scripts (sweep, profile MCU)
-assets/              # README images: banner, size-budget chart
+assets/              # README images: banner, pipeline, size-budget chart
 src/                 # README figure sources: pipeline, experiments, banner
 ```
-
----
-
-<a id="documents"></a>
-
-## Documents
-
-- **`Tinygfm.pdf`** — draft of the thesis methodology (6 pages). It defines the scope and the research question, and describes the datasets (SSL4EO-S12, CloudSEN12, Sen1Floods11, THRawS), the conversion from pixel masks and boxes to patch labels, group-level splits and leakage checks, and the evaluation metrics. It also compares the teacher models (Copernicus-FM and Prithvi-EO-2.0) and sets out the distillation objective: cosine vs MSE loss, multi-task fine-tuning, and the size budget with INT8 quantisation. Chapters 4–10 are placeholders still to be written.
-- **`code-testing.ipynb`** — a small end-to-end test of the NEO-FD1 pipeline on real data. It loads Sen1Floods11 and CloudSEN12 chips, cuts them into 16 × 16 patches with patch labels, applies group splits and training-only normalisation, and extracts teacher features with Copernicus-FM. It then distils a tiny CNN student with cosine and MSE losses (Phase 1), fine-tunes two task heads (Phase 2), and compares FP32, INT8 and INT4 quantisation in size and PR-AUC. *It is a functional test, not thesis results.*
 
 ---
 
@@ -189,39 +177,6 @@ Two pilot runs check that the training pipeline works end to end, from distillat
 Both pilots train without errors and early stopping triggers as expected. Accuracy, macro-F1 and Cohen's κ reach 1.0 in every run because the pilot sets are small, so these numbers validate the pipeline, not the research question. Results comparing distilled and baseline students will be added here.
 
 ---
-
-<a id="roadmap"></a>
-
-## Roadmap
-
-- [x] Methodology draft (`Tinygfm.pdf`)
-- [x] Package scaffold with synthetic-data test suite
-- [x] End-to-end functional test on real data (`code-testing.ipynb`)
-- [x] Pilot runs: Tiny multi-task and Micro single-task with three label fractions
-- [ ] Phase 1 distillation on the full SSL4EO-S12 pool
-- [ ] Label-fraction and spectral-band sweeps
-- [ ] Fire-hotspot head on THRawS
-- [ ] On-device profiling on the STM32 Nucleo-L476RG
-- [ ] Thesis results and write-up
-
----
-
-<a id="citation"></a>
-
-## Citation
-
-If you use this work, please cite:
-
-```bibtex
-@mastersthesis{galluzzo2027neofd1,
-  author = {Galluzzo, Davide},
-  title  = {Tiny Multi-Task CNN for On-Board EO AI:
-            Distilling Geospatial Foundation Models into a 100 KB Student},
-  school = {Politecnico di Milano},
-  year   = {2027},
-  note   = {In preparation}
-}
-```
 
 ## Acknowledgements
 
