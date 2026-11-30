@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="690" viewBox="0 0 1200 690" font-family="Inter, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#5b6b7d"/>
+    </marker>
+    <filter id="sh" x="-5%" y="-5%" width="110%" height="120%">
+      <feDropShadow dx="0" dy="2" stdDeviation="3" flood-color="#0b1f3a" flood-opacity="0.10"/>
+    </filter>
+  </defs>
+
+  <rect width="1200" height="690" rx="18" fill="#ffffff"/>
+  <rect x="0.5" y="0.5" width="1199" height="689" rx="18" fill="none" stroke="#e3e9f1"/>
+
+  <!-- lane labels -->
+  <text x="30" y="44" font-size="15" font-weight="700" fill="#5b6b7d" letter-spacing="2">ON THE GROUND · TRAINING</text>
+  <text x="850" y="390" font-size="15" font-weight="700" fill="#5b6b7d" letter-spacing="2">ON BOARD · INFERENCE</text>
+
+  <!-- ===== Row A ===== -->
+  <!-- Data -->
+  <g filter="url(#sh)">
+    <rect x="30" y="66" width="270" height="244" rx="14" fill="#ffffff" stroke="#d6e2f0" stroke-width="1.5"/>
+  </g>
+  <text x="50" y="106" font-size="21" font-weight="700" fill="#0b1f3a">Unlabelled pool</text>
+  <text x="50" y="134" font-size="17" fill="#3d4b5c">SSL4EO-S12 · Sentinel-2</text>
+  <!-- patch grid icon -->
+  <g transform="translate(50 152)">
+    <rect width="132" height="132" rx="6" fill="#e9f2fc"/>
+    <g stroke="#9db8d6" stroke-width="1">
+      <line x1="33" y1="0" x2="33" y2="132"/><line x1="66" y1="0" x2="66" y2="132"/><line x1="99" y1="0" x2="99" y2="132"/>
+      <line x1="0" y1="33" x2="132" y2="33"/><line x1="0" y1="66" x2="132" y2="66"/><line x1="0" y1="99" x2="132" y2="99"/>
+    </g>
+    <rect x="33" y="33" width="33" height="33" fill="#257de0" fill-opacity="0.85"/>
+  </g>
+  <text x="196" y="196" font-size="16" font-weight="600" fill="#0b1f3a">16 × 16 px</text>
+  <text x="196" y="218" font-size="15" fill="#5b6b7d">patches</text>
+  <text x="196" y="246" font-size="15" fill="#5b6b7d">160 m</text>
+  <text x="196" y="266" font-size="15" fill="#5b6b7d">× 160 m</text>
+
+  <!-- Teacher -->
+  <g filter="url(#sh)">
+    <rect x="360" y="66" width="320" height="104" rx="14" fill="#f4f1fe" stroke="#c9bff5" stroke-width="1.5"/>
+  </g>
+  <text x="380" y="100" font-size="21" font-weight="700" fill="#3f2aa8">Teacher · frozen</text>
+  <text x="380" y="128" font-size="17" fill="#3d4b5c">Copernicus-FM or Prithvi-EO-2.0</text>
+  <text x="380" y="152" font-size="15" fill="#5b6b7d">one embedding per patch</text>
+
+  <!-- Student -->
+  <g filter="url(#sh)">
+    <rect x="360" y="206" width="320" height="104" rx="14" fill="#eef5fd" stroke="#a9cbf2" stroke-width="1.5"/>
+  </g>
+  <text x="380" y="240" font-size="21" font-weight="700" fill="#1659a8">Student CNN</text>
+  <text x="380" y="268" font-size="17" fill="#3d4b5c">Tiny · Micro · Nano</text>
+  <text x="380" y="292" font-size="15" fill="#5b6b7d">+ projection head</text>
+
+  <!-- Phase 1 -->
+  <g filter="url(#sh)">
+    <rect x="740" y="66" width="430" height="244" rx="14" fill="#ffffff" stroke="#d6e2f0" stroke-width="1.5"/>
+  </g>
+  <rect x="760" y="84" width="92" height="28" rx="14" fill="#257de0"/>
+  <text x="806" y="104" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">PHASE 1</text>
+  <text x="760" y="146" font-size="21" font-weight="700" fill="#0b1f3a">Feature distillation</text>
+  <text x="760" y="178" font-size="17" fill="#3d4b5c">The student learns to reproduce the</text>
+  <text x="760" y="201" font-size="17" fill="#3d4b5c">teacher embedding of each patch.</text>
+  <g font-size="16">
+    <rect x="760" y="226" width="186" height="32" rx="8" fill="#f2f5f9"/>
+    <text x="774" y="248" fill="#0b1f3a"><tspan font-weight="700">Loss</tspan> cosine vs MSE</text>
+    <rect x="958" y="226" width="196" height="32" rx="8" fill="#f2f5f9"/>
+    <text x="972" y="248" fill="#0b1f3a"><tspan font-weight="700">Labels</tspan> none needed</text>
+  </g>
+  <text x="760" y="290" font-size="15" fill="#5b6b7d">AdamW · cosine schedule with warm-up</text>
+
+  <!-- arrows row A -->
+  <g stroke="#5b6b7d" stroke-width="2" fill="none">
+    <path d="M300 160 C 330 160, 330 118, 356 118" marker-end="url(#arr)"/>
+    <path d="M300 216 C 330 216, 330 258, 356 258" marker-end="url(#arr)"/>
+    <path d="M680 118 L 736 118" marker-end="url(#arr)"/>
+    <path d="M680 258 L 736 258" marker-end="url(#arr)"/>
+  </g>
+  <text x="708" y="108" font-size="13" fill="#5b6b7d" text-anchor="middle">target</text>
+  <text x="708" y="248" font-size="13" fill="#5b6b7d" text-anchor="middle">output</text>
+
+  <!-- connector to row B -->
+  <path d="M955 310 L 955 340 L 240 340 L 240 400" stroke="#5b6b7d" stroke-width="2" fill="none" marker-end="url(#arr)"/>
+  <text x="600" y="332" font-size="14" fill="#5b6b7d" text-anchor="middle">distilled student encoder</text>
+
+  <!-- ===== Row B ===== -->
+  <!-- Phase 2 -->
+  <g filter="url(#sh)">
+    <rect x="30" y="404" width="420" height="256" rx="14" fill="#ffffff" stroke="#d6e2f0" stroke-width="1.5"/>
+  </g>
+  <rect x="50" y="422" width="92" height="28" rx="14" fill="#257de0"/>
+  <text x="96" y="442" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">PHASE 2</text>
+  <text x="50" y="484" font-size="21" font-weight="700" fill="#0b1f3a">Multi-task fine-tuning</text>
+  <g font-size="17">
+    <rect x="50" y="502" width="380" height="40" rx="9" fill="#f2f5f9"/>
+    <circle cx="72" cy="522" r="8" fill="#8a9bb0"/>
+    <text x="90" y="528" font-weight="700" fill="#0b1f3a">Cloud</text>
+    <text x="410" y="528" fill="#5b6b7d" text-anchor="end">CloudSEN12</text>
+    <rect x="50" y="550" width="380" height="40" rx="9" fill="#f2f5f9"/>
+    <circle cx="72" cy="570" r="8" fill="#1aa7e6"/>
+    <text x="90" y="576" font-weight="700" fill="#0b1f3a">Water / flood</text>
+    <text x="410" y="576" fill="#5b6b7d" text-anchor="end">Sen1Floods11</text>
+    <rect x="50" y="598" width="380" height="40" rx="9" fill="#f2f5f9"/>
+    <circle cx="72" cy="618" r="8" fill="#f47230"/>
+    <text x="90" y="624" font-weight="700" fill="#0b1f3a">Fire hotspots</text>
+    <text x="410" y="624" fill="#5b6b7d" text-anchor="end">THRawS</text>
+  </g>
+
+  <!-- Phase 3 -->
+  <g filter="url(#sh)">
+    <rect x="500" y="404" width="300" height="256" rx="14" fill="#ffffff" stroke="#d6e2f0" stroke-width="1.5"/>
+  </g>
+  <rect x="520" y="422" width="92" height="28" rx="14" fill="#257de0"/>
+  <text x="566" y="442" font-size="15" font-weight="700" fill="#ffffff" text-anchor="middle">PHASE 3</text>
+  <text x="520" y="484" font-size="21" font-weight="700" fill="#0b1f3a">INT8 quantisation</text>
+  <g font-size="17" fill="#3d4b5c">
+    <text x="520" y="522">· per-channel weights</text>
+    <text x="520" y="550">· BN folding</text>
+    <text x="520" y="578">· post-training (PTQ)</text>
+  </g>
+  <rect x="520" y="600" width="200" height="38" rx="19" fill="#e8f6ec" stroke="#008a17" stroke-opacity="0.5"/>
+  <text x="620" y="625" font-size="17" font-weight="700" fill="#0b6b1a" text-anchor="middle">≤ 100 KB model</text>
+
+  <!-- arrows row B -->
+  <g stroke="#5b6b7d" stroke-width="2" fill="none">
+    <path d="M450 532 L 496 532" marker-end="url(#arr)"/>
+    <path d="M800 532 L 846 532" marker-end="url(#arr)" stroke-dasharray="6 5"/>
+  </g>
+  <text x="823" y="520" font-size="13" fill="#5b6b7d" text-anchor="middle">deploy</text>
+
+  <!-- On board -->
+  <g filter="url(#sh)">
+    <rect x="850" y="404" width="320" height="256" rx="14" fill="#0b1f3a"/>
+  </g>
+  <!-- chip icon -->
+  <g transform="translate(872 424)">
+    <rect x="6" y="6" width="44" height="44" rx="6" fill="#257de0"/>
+    <g stroke="#7fb6f0" stroke-width="2.5">
+      <line x1="16" y1="0" x2="16" y2="6"/><line x1="28" y1="0" x2="28" y2="6"/><line x1="40" y1="0" x2="40" y2="6"/>
+      <line x1="16" y1="50" x2="16" y2="56"/><line x1="28" y1="50" x2="28" y2="56"/><line x1="40" y1="50" x2="40" y2="56"/>
+      <line x1="0" y1="16" x2="6" y2="16"/><line x1="0" y1="28" x2="6" y2="28"/><line x1="0" y1="40" x2="6" y2="40"/>
+      <line x1="50" y1="16" x2="56" y2="16"/><line x1="50" y1="28" x2="56" y2="28"/><line x1="50" y1="40" x2="56" y2="40"/>
+    </g>
+  </g>
+  <text x="944" y="446" font-size="20" font-weight="700" fill="#ffffff">STM32</text>
+  <text x="944" y="470" font-size="16" fill="#9fc4e6">Nucleo-L476RG</text>
+  <g font-size="17" fill="#cfe9ff">
+    <text x="872" y="516">Arm Cortex-M4F · 80 MHz</text>
+    <text x="872" y="542">128 KB SRAM</text>
+  </g>
+  <text x="872" y="584" font-size="15" fill="#9fc4e6">per-patch output</text>
+  <g font-size="15" font-weight="600">
+    <rect x="872" y="598" width="78" height="32" rx="16" fill="#ffffff" fill-opacity="0.12" stroke="#ffffff" stroke-opacity="0.5"/>
+    <text x="911" y="619" fill="#ffffff" text-anchor="middle">cloud</text>
+    <rect x="958" y="598" width="78" height="32" rx="16" fill="#1aa7e6" fill-opacity="0.18" stroke="#1aa7e6"/>
+    <text x="997" y="619" fill="#ffffff" text-anchor="middle">water</text>
+    <rect x="1044" y="598" width="70" height="32" rx="16" fill="#f47230" fill-opacity="0.2" stroke="#f47230"/>
+    <text x="1079" y="619" fill="#ffffff" text-anchor="middle">fire</text>
+  </g>
+</svg>
