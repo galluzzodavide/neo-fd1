@@ -1,0 +1,3 @@
+student_arch,in_channels,label_fraction,seed,baseline_mode,task_mode,band_mask,n_params,accuracy,f1_macro,cohen_kappa,n_samples,best_epoch,val_loss,distill_loss,stopped_early
+tiny_cnn,3,1.0,1,distill,multitask,,11010,1.0,1.0,1.0,16,1,1.2855432033538818,1.1908519864082336,False
+tiny_cnn,3,1.0,2,distill,multitask,,11010,1.0,1.0,1.0,16,1,1.2837064266204834,1.1921575665473938,False
