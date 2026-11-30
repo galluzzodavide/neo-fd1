@@ -141,24 +141,28 @@ PyTorch is required for training. `numpy` and `pyyaml` are enough for the config
 ### Repository layout
 
 ```
-tinygfm/
-  config.py          # YAML → validated dataclasses
-  utils/
-    seed.py          # deterministic seeding (random, numpy, torch)
-    logging.py       # structured logger → stdout + file
-  data/              # synthetic generator + optional real-data adapters
-  models/            # student CNN architectures (tiny / micro / nano)
-  distill/           # KD losses: feature_mse, feature_cosine, logit_kl
-  train/             # training loop
-  eval/              # accuracy, F1, IoU, flash/RAM estimator
-  deploy/            # INT8 quantization wrapper
+assets/                # README images
 configs/
-  default.yaml       # reference experiment configuration
-tests/               # pytest suite (no network, no real data)
-results/             # experiment outputs (gitignored)
-scripts/             # helper scripts (sweep, profile MCU)
-assets/              # README images: banner, pipeline, size-budget chart
-src/                 # README figure sources: pipeline, experiments, banner
+  default.yaml         # reference experiment configuration
+documentation/         # methodology draft
+results/               # experiment outputs (pilot runs included)
+src/                   # README figure sources
+tests/                 # pytest suite (no network, no real data)
+tinygfm/
+  config.py            # YAML → validated dataclasses
+  teacher.py           # GFM teacher adapter (feature extraction)
+  data/                # Sentinel-2 and synthetic patch datasets, band masking
+  deploy/              # INT8 post-training quantisation, MCU helpers
+  distill/             # KD losses, projector, distillation loop, SSL baseline
+  eval/                # patch-level metrics, domain-shift metrics
+  experiments/         # sweep runner for the ablation grid
+  models/              # student CNNs (tiny / micro / nano)
+  results/             # result aggregation, analysis tables and plots
+  train/               # supervised, multi-task and unified training
+  utils/               # deterministic seeding, structured logging
+README.md
+code-testing.ipynb     # end-to-end functional test notebook
+requirements.txt
 ```
 
 ---
