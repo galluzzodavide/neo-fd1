@@ -28,7 +28,7 @@
 
 ## Overview
 
-**NEO-FD1** (*Next Earth Observation Feature Detector 1*) is a tiny multi-task CNN for **on-board Earth observation AI**. It learns from a large **geospatial foundation model (GFM)** on the ground and then runs on a microcontroller on board a small satellite, where the whole model must fit in about **100 KB** of memory.
+**NEO-FD1** (*Next Earth Observation Feature Detector 1*) is a tiny multi-task CNN for on-board Earth observation AI. It learns from a large geospatial foundation model (GFM) on the ground and then runs on a microcontroller on board a small satellite, where the whole model must fit in about 100 KB of memory.
 
 From each 16 × 16 Sentinel-2 patch, NEO-FD1 detects three things that matter for time-critical response:
 
