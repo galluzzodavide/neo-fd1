@@ -1,5 +1,6 @@
 <p align="center">
-  <img src="assets/banner.png" alt="NEO-FD1 — Next Earth Observation Feature Detector 1" width="100%">
+  <img src="assets/banner.jpg" alt="NEO-FD1 — Next Earth Observation Feature Detector 1" width="100%">
+  <br><sub>Satellite image: ESA</sub>
 </p>
 
 <p align="center">
@@ -28,7 +29,7 @@
 
 <a id="overview"></a>
 
-## 🛰️ Overview
+## Overview
 
 **NEO-FD1** (*Next Earth Observation Feature Detector 1*) is a tiny multi-task CNN for **on-board Earth observation AI**. It learns from a large **geospatial foundation model (GFM)** on the ground and then runs on a microcontroller on board a small satellite, where the whole model must fit in about **100 KB** of memory.
 
@@ -49,10 +50,10 @@ This repository contains the code of the MSc thesis *Tiny Multi-Task CNN for On-
 
 <a id="pipeline"></a>
 
-## 🔁 Pipeline
+## Pipeline
 
 <p align="center">
-  <img src="assets/pipeline.png" alt="NEO-FD1 pipeline: feature distillation, multi-task fine-tuning, INT8 quantisation, deployment on STM32" width="100%">
+  <img src="src/pipeline.svg" alt="NEO-FD1 pipeline: feature distillation, multi-task fine-tuning, INT8 quantisation, deployment on STM32" width="100%">
 </p>
 
 | Phase | What happens | Labels |
@@ -66,10 +67,10 @@ This repository contains the code of the MSc thesis *Tiny Multi-Task CNN for On-
 
 <a id="experimental-design"></a>
 
-## 🧪 Experimental design
+## Experimental design
 
 <p align="center">
-  <img src="assets/experiments.png" alt="Experimental design: student size, label fraction, task and spectral bands are varied; the distilled student is compared with a baseline of the same size" width="100%">
+  <img src="src/experiments.png" alt="Experimental design: student size, label fraction, task and spectral bands are varied; the distilled student is compared with a baseline of the same size" width="100%">
 </p>
 
 Every distilled student is compared with a **baseline of the same architecture**, trained only on labelled data. Both share the same size and the same INT8 budget, so any difference comes from the teacher's knowledge. Splits are made at group level, with leakage checks, so that test areas are never seen during distillation.
@@ -78,7 +79,7 @@ Every distilled student is compared with a **baseline of the same architecture**
 
 <a id="student-models"></a>
 
-## 🧠 Student models
+## Student models
 
 Three student sizes are studied. Sizes below are the **INT8 model file**: weights plus per-channel scales and biases.
 
@@ -108,7 +109,7 @@ Three student sizes are studied. Sizes below are the **INT8 model file**: weight
 
 <a id="data"></a>
 
-## 🗂️ Data
+## Data
 
 | Dataset | Role | Task |
 |---|---|---|
@@ -125,7 +126,7 @@ Pixel masks and bounding boxes are converted to **patch labels** on the 16 × 16
 
 <a id="quick-start"></a>
 
-## ⚡ Quick start
+## Quick start
 
 ```bash
 # 1. install
@@ -159,14 +160,15 @@ configs/
 tests/               # pytest suite (no network, no real data)
 results/             # experiment outputs (gitignored)
 scripts/             # helper scripts (sweep, profile MCU)
-assets/              # README figures
+assets/              # README images: banner, size-budget chart
+src/                 # README figure sources: pipeline, experiments, banner
 ```
 
 ---
 
 <a id="documents"></a>
 
-## 📄 Documents
+## Documents
 
 - **`Tinygfm.pdf`** — draft of the thesis methodology (6 pages). It defines the scope and the research question, and describes the datasets (SSL4EO-S12, CloudSEN12, Sen1Floods11, THRawS), the conversion from pixel masks and boxes to patch labels, group-level splits and leakage checks, and the evaluation metrics. It also compares the teacher models (Copernicus-FM and Prithvi-EO-2.0) and sets out the distillation objective: cosine vs MSE loss, multi-task fine-tuning, and the size budget with INT8 quantisation. Chapters 4–10 are placeholders still to be written.
 - **`code-testing.ipynb`** — a small end-to-end test of the NEO-FD1 pipeline on real data. It loads Sen1Floods11 and CloudSEN12 chips, cuts them into 16 × 16 patches with patch labels, applies group splits and training-only normalisation, and extracts teacher features with Copernicus-FM. It then distils a tiny CNN student with cosine and MSE losses (Phase 1), fine-tunes two task heads (Phase 2), and compares FP32, INT8 and INT4 quantisation in size and PR-AUC. *It is a functional test, not thesis results.*
@@ -175,7 +177,7 @@ assets/              # README figures
 
 <a id="pilot-runs"></a>
 
-## 🔬 Pilot runs
+## Pilot runs
 
 Two pilot runs check that the training pipeline works end to end, from distillation to evaluation, and that it is reproducible across seeds.
 
@@ -190,7 +192,7 @@ Both pilots train without errors and early stopping triggers as expected. Accura
 
 <a id="roadmap"></a>
 
-## 🗺️ Roadmap
+## Roadmap
 
 - [x] Methodology draft (`Tinygfm.pdf`)
 - [x] Package scaffold with synthetic-data test suite
@@ -206,7 +208,7 @@ Both pilots train without errors and early stopping triggers as expected. Accura
 
 <a id="citation"></a>
 
-## 📚 Citation
+## Citation
 
 If you use this work, please cite:
 
@@ -221,10 +223,10 @@ If you use this work, please cite:
 }
 ```
 
-## 🙏 Acknowledgements
+## Acknowledgements
 
 MSc thesis in Geoinformatics Engineering at **Politecnico di Milano**, supervised by Prof. Yordanov. NEO-FD1 builds on the open work of the Copernicus-FM and Prithvi-EO-2.0 teams and on the SSL4EO-S12, CloudSEN12, Sen1Floods11 and THRawS datasets.
 
-## ✉️ Contact
+## Contact
 
 **Davide Galluzzo** — [LinkedIn](https://www.linkedin.com/in/davide-galluzzo-91a0b5205/) · [GitHub](https://github.com/galluzzodavide)
