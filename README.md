@@ -1,6 +1,6 @@
 <p align="center">
   <img src="assets/banner.jpg" alt="NEO-FD1 — Next Earth Observation Feature Detector 1" width="100%">
-  <br><sub>Satellite image: ESA</sub>
+  <br><sub>Credits: ESA</sub>
 </p>
 
 <p align="center">
