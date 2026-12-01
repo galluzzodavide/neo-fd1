@@ -55,7 +55,7 @@ The Python package is called `tinygfm`.
 
 | Phase | What happens | Labels |
 |---|---|:-:|
-| **1 · Feature distillation** | A frozen teacher (Copernicus-FM or Prithvi-EO-2.0) extracts one embedding per 16 × 16 patch. The student CNN learns to match it through a projection head. We compare a **cosine** and an **MSE** feature loss. | ✗ |
+| **1 · Feature distillation** | A frozen teacher (Copernicus-FM or Prithvi-EO-2.0) extracts one embedding per 16 × 16 patch. The student CNN learns to match it through a projection head. We compare a cosine and an MSE feature loss. | ✗ |
 | **2 · Multi-task fine-tuning** | The distilled encoder gets three lightweight heads (cloud, water, fire), trained with class-weighted losses on the labelled datasets. | ✓ |
 | **3 · INT8 quantisation** | Per-channel post-training quantisation with batch-norm folding. The full model file must stay within the on-board budget. | ✗ |
 | **Deploy** | The INT8 model runs on an STM32 Nucleo-L476RG and returns one cloud / water / fire label per patch. | — |
@@ -70,7 +70,7 @@ The Python package is called `tinygfm`.
   <img src="assets\banner.png" alt="Experimental design: student size, label fraction, task and spectral bands are varied; the distilled student is compared with a baseline of the same size" width="100%">
 </p>
 
-Every distilled student is compared with a **baseline of the same architecture**, trained only on labelled data. Both share the same size and the same INT8 budget, so any difference comes from the teacher's knowledge. Splits are made at group level, with leakage checks, so that test areas are never seen during distillation.
+Every distilled student is compared with a baseline of the same architecture, trained only on labelled data. Both share the same size and the same INT8 budget, so any difference comes from the teacher's knowledge. Splits are made at group level, with leakage checks, so that test areas are never seen during distillation.
 
 ---
 
@@ -115,7 +115,7 @@ Three student sizes are studied. Sizes below are the **INT8 model file**: weight
 | [Sen1Floods11](https://github.com/cloudtostreet/Sen1Floods11) | labelled fine-tuning and test | 🌊 water / flood |
 | [THRawS](https://arxiv.org/abs/2305.11891) | labelled fine-tuning and test (raw Sentinel-2) | 🔥 fire hotspots |
 
-Pixel masks and bounding boxes are converted to **patch labels** on the 16 × 16 grid (160 m × 160 m at 10 m resolution).
+Pixel masks and bounding boxes are converted to patch labels on the 16 × 16 grid (160 m × 160 m at 10 m resolution).
 
 **Teachers** (frozen, never fine-tuned): [Copernicus-FM](https://github.com/zhu-xlab/Copernicus-FM) and [Prithvi-EO-2.0](https://github.com/NASA-IMPACT/Prithvi-EO-2.0).
 
@@ -136,7 +136,7 @@ python3 -m tinygfm.train.run --config configs/default.yaml
 python3 -m pytest tests/ -q
 ```
 
-PyTorch is required for training. `numpy` and `pyyaml` are enough for the config and seeding tests. All tests use **synthetic data only**, so no dataset download is needed.
+PyTorch is required for training. `numpy` and `pyyaml` are enough for the config and seeding tests. All tests use synthetic data only, so no dataset download is needed.
 
 ### Repository layout
 
