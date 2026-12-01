@@ -182,10 +182,6 @@ Both pilots train without errors and early stopping triggers as expected. Accura
 
 ---
 
-## Acknowledgements
-
-NEO-FD1 is being developed as part of an MSc thesis in Geoinformatics Engineering at Politecnico di Milano, under the supervision of Prof. Yordanov. The work builds on the open research of the Copernicus-FM and Prithvi-EO-2.0 teams, and on the SSL4EO-S12, CloudSEN12, Sen1Floods11 and THRawS datasets.
-
 ## Contact
 
 **Davide Galluzzo** — [LinkedIn](https://www.linkedin.com/in/davide-galluzzo-91a0b5205/) · [GitHub](https://github.com/galluzzodavide)
